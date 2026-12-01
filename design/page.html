@@ -1,0 +1,381 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"></head><body><title>Fetching Dog Grooming</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Nunito:wght@400;600;700;800&family=Yellowtail&display=swap">
+<style>
+:root{
+  --plum:#1d1119; --plum2:#2a1823; --pink:#ff4fa3; --pinkSoft:#ffd6e8; --rose:#f7e4ec;
+  --cream:#f6ede4; --ink:#2b1e26; --muted:#7d6a74; --line:#eadde3; --card:#ffffff; --bg:#faf6f3;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;text-wrap:balance}
+.serif{font-family:Italiana,Georgia,serif;font-weight:400;letter-spacing:.02em}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:60}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}
+.burger{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;cursor:pointer;padding:0}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);box-shadow:0 6px 0 var(--ink),0 -6px 0 var(--ink)}
+.brand{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1}
+.brand b{font-family:Italiana,serif;font-weight:400;font-size:28px;letter-spacing:.12em}
+.brand small{font-size:9px;letter-spacing:.3em;margin-top:3px;color:var(--muted)}
+.top .cta{justify-self:end;background:var(--plum);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px}
+nav.menu{display:none;position:absolute;left:0;right:0;top:64px;background:#fff;border-bottom:1px solid var(--line);padding:8px 0}
+nav.menu.open{display:block}
+nav.menu a{display:block;padding:12px max(18px,env(safe-area-inset-left,0px));text-decoration:none;font-weight:700}
+
+/* hero */
+.hero{overflow:hidden;background:radial-gradient(60% 50% at 75% 30%,rgba(255,79,163,.28),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(255,79,163,.14),transparent 70%),var(--plum);color:#fff;padding-block:44px 64px}
+.hero .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.strip{display:flex;margin-bottom:26px}
+.strip img{width:min(86px,19vw);height:auto;aspect-ratio:86/104;object-fit:cover;border-radius:16px;border:3px solid var(--plum);margin-left:-14px;transform:rotate(-4deg)}
+.strip img:nth-child(even){transform:rotate(4deg) translateY(6px)}
+.strip img:first-child{margin-left:0}
+.neon{font-family:Yellowtail,cursive;color:#fff;font-size:30px;text-shadow:0 0 6px var(--pink),0 0 18px var(--pink),0 0 34px var(--pink);margin-bottom:6px;display:inline-block;transform:rotate(-3deg)}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.01em}
+.hero p.lead{color:#e9d9e2;max-width:440px;margin:14px 0 18px}
+.hero .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-weight:700}
+.hero .row a{text-decoration:none}
+.hero .row a.muted{color:#d9c2cf;font-weight:600}
+.info{margin-top:30px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:22px 24px;text-align:center}
+.info h4{margin:0 0 10px;font-size:12px;letter-spacing:.28em;color:#f3c6dc}
+.info p{margin:0;color:#e9d9e2;font-size:14.5px}
+.info .sep{height:1px;background:rgba(255,255,255,.12);margin:14px auto;width:60%;position:relative}
+.info .sep::after{content:"🐾";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:11px;background:#2a1823;padding:0 8px;border-radius:9px}
+
+/* booking card */
+.book{background:#fff;color:var(--ink);border-radius:26px;padding:26px;box-shadow:0 30px 80px rgba(255,79,163,.25),0 8px 30px rgba(0,0,0,.3)}
+.book .lbl{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--muted);margin:18px 0 9px}
+.book .lbl:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:700 14px Nunito,sans-serif;cursor:pointer;color:var(--ink)}
+.chip small{font-weight:600;color:var(--muted);margin-left:4px}
+.chip.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.chip.on small{color:#f3c6dc}
+.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.day{border:1.5px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;cursor:pointer;background:#fff;font-family:Nunito,sans-serif;color:var(--ink)}
+.day small{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+.day b{display:block;font-size:20px;line-height:1.2}
+.day.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.day.on small{color:#ffe3f0}
+.price{margin-top:6px;font-size:13px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fields input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:600 15px Nunito,sans-serif;color:var(--ink);background:#fff;min-width:0}
+.fields input:focus,.day:focus-visible,.chip:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
+.fields .full{grid-column:1/-1}
+.go{margin-top:16px;width:100%;border:0;border-radius:999px;padding:15px;font:800 16px Nunito,sans-serif;background:var(--plum);color:#fff;cursor:pointer}
+.go:disabled{background:#d9c9d2;cursor:not-allowed}
+.done{text-align:center;padding:30px 6px}
+.done .tick{width:62px;height:62px;border-radius:50%;background:var(--pinkSoft);display:grid;place-items:center;font-size:28px;margin:0 auto 14px}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+
+/* sections */
+section{padding-block:72px}
+.eyebrow{color:var(--pink);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+h2.big{font-size:clamp(34px,5vw,54px);font-weight:800;line-height:1.05;letter-spacing:-.01em;margin-bottom:30px}
+.ph{color:#b0467e!important;font-style:italic;background:#fff0f6;border:1px dashed #f0a6c9;border-radius:10px;padding:8px 10px}
+.adgrp{margin:26px 0 10px;font:800 13px Nunito,sans-serif;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.adds{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.add{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,box-shadow .2s}
+.add.on{border-color:var(--pink);box-shadow:0 6px 18px rgba(255,79,163,.15)}
+.add .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.add h4{margin:0;font:800 16px Nunito,sans-serif}.add .h b{color:var(--pink);font-size:16px}
+.add p{margin:0;color:var(--muted);font-size:14px;line-height:1.5;flex:1}
+.add button{align-self:flex-start;margin-top:6px;border:1.5px solid var(--pink);background:#fff;color:var(--pink);border-radius:999px;padding:6px 14px;font:800 13px Nunito,sans-serif;cursor:pointer}
+.add.on button{background:var(--pink);color:#fff}
+.addons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.addons span{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:14.5px}.addons b{color:var(--pink)}
+@media(max-width:700px){.addons{grid-template-columns:1fr}}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc article{background:#fff;border-radius:24px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.svc img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.svc .b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.svc .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.svc h3{font-size:20px;font-weight:800}
+.svc .p{color:var(--pink);font-weight:800;font-size:14px;white-space:nowrap}
+.svc .d{font-size:13px;font-weight:700;color:var(--muted)}
+.svc p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.btn{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:700;text-decoration:none;font-size:14px;background:#fff;align-self:flex-start;margin-top:8px;cursor:pointer;font-family:Nunito,sans-serif;color:var(--ink)}
+
+.band{background:var(--rose);text-align:center}
+.band h2{font-size:clamp(30px,4.5vw,46px);font-weight:800;color:#3b1730;line-height:1.1}
+.band p{color:#8a5f76;margin:10px 0 24px}
+.band .chips{justify-content:center;max-width:760px;margin:0 auto 26px}
+.band .chip{background:#fff;border-color:#fff}
+.dark{display:inline-block;background:#3b1730;color:#fff;border-radius:999px;padding:14px 26px;text-decoration:none;font-weight:800}
+
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gal img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px}
+.gal img:nth-child(1){grid-column:span 2;grid-row:span 2}
+
+.revtop{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.score{display:flex;align-items:center;gap:12px;font-weight:800}
+.score b{font-size:44px;line-height:1}
+.stars{color:#f5a623;letter-spacing:2px}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.rev p{margin:0;font-size:15px;flex:1}
+.rev .who{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px}
+.rev .av{width:34px;height:34px;border-radius:50%;background:var(--pinkSoft);display:grid;place-items:center;color:#a1336b}
+.rev .who small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:#fff;border-radius:22px;padding:22px;border:1px solid var(--line)}
+.step i{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.step h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}
+.about img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.about p{color:#5d4a55;margin:0 0 14px;max-width:60ch}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px;font-weight:700}
+.ticks li::before{content:"✓";color:var(--pink);font-weight:900}
+
+details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 20px;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;padding:18px 0;font-weight:800;font-size:16.5px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--pink)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--muted)}
+.faq{max-width:760px}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cbox{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.cbox dt{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:16px}
+.cbox dt:first-child{margin-top:0}
+.cbox dd{margin:4px 0 0;font-weight:700;font-size:17px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:8px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours tr.closed td:last-child{color:var(--muted);font-weight:600}
+
+footer{background:var(--plum);color:#d9c2cf;padding-block:44px;text-align:center}
+footer img{width:150px;margin:0 auto 10px;filter:invert(1) brightness(1.6)}
+footer small{display:block;margin-top:14px;font-size:12px;color:#9c8492}
+
+/* admin */
+#admin{position:fixed;inset:0;z-index:100;background:#f4eff2;overflow:auto;padding-block:max(20px,env(safe-area-inset-top,0px)) 30px}
+.adm-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.adm-h h2{font-size:26px;font-weight:800}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.bk{background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--line)}
+.bk b{display:block}
+.bk small{color:var(--muted);font-weight:600}
+.tag{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#fff4d6;color:#8a6200}
+.tag.ok{background:#e1f6e8;color:#1d7a43}
+.tag.no{background:#f3e3e6;color:#9b2c43}
+.mini{border:0;border-radius:999px;padding:8px 14px;font:800 13px Nunito,sans-serif;cursor:pointer}
+.mini.y{background:var(--plum);color:#fff}.mini.n{background:#efe6eb;color:var(--ink)}
+.ed{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center;background:#fff;border-radius:18px;padding:16px 18px;border:1px solid var(--line)}
+.ed input{border:1.5px solid var(--line);border-radius:10px;padding:9px;font:700 15px Nunito,sans-serif;width:100%;min-width:0}
+
+@media (max-width:900px){
+  .hero .grid,.about,.contact{grid-template-columns:1fr}
+  .svc,.revs{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:600px){
+  .svc,.revs,.steps{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr}
+  .gal img:nth-child(1){grid-column:span 2;grid-row:auto}
+  section{padding-block:54px}
+  .book{padding:20px}
+  .top .cta{padding:8px 12px;font-size:13px}
+  .brand b{font-size:24px}
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><span></span></button>
+    <a class="brand" href="#top"><b>FETCHING</b><small>DOG GROOMING</small></a>
+    <a class="cta" href="#book">Book now</a>
+  </div>
+  <nav class="menu" id="menu" onclick="this.classList.remove('open')">
+    <a href="#services">Services &amp; prices</a><a href="#work">Our work</a><a href="#reviews">Reviews</a><a href="#about">About Edie</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <div class="strip">
+        <img src="/img/155f029486.jpg" alt="Groomed dachshund"><img src="/img/10295b8975.jpg" alt="Groomed bichon"><img src="/img/a9d769342b.jpg" alt="Groomed spitz"><img src="/img/b02bb35fcf.jpg" alt="Groomed spaniel"><img src="/img/0711196247.jpg" alt="Groomed maltese">
+      </div>
+      <div class="neon">So Fetch</div>
+      <h1>Book your dog's groom in Wexford</h1>
+      <p class="lead">Pick a service and a Saturday that suits you. Your slot is booked straight away.</p>
+      <div class="row"><a href="tel:+353838726366">+353 83 872 6366</a><a class="muted" href="#services">Full price list →</a></div>
+      <div class="info">
+        <h4>GOOD TO KNOW</h4>
+        <p>Open <b>Saturdays only</b>, by appointment, on St Peter's Square, Wexford.</p>
+        <div class="sep"></div>
+        <p>Full grooms, tidy ups, deshedding, puppy grooms and spa packages.</p>
+        <div class="sep"></div>
+        <p>Every groom comes with a stylish bow or bandana, a perfect picture and a spritz of cologne. Prices can vary with coat condition; dematting or deflea is €10 extra.</p>
+      </div>
+    </div>
+
+    <div class="book" id="book">
+      <div id="bookForm">
+        <div class="lbl">1. SERVICE</div>
+        <div class="chips" id="svcChips"></div>
+        <div class="price" id="priceTxt"></div>
+        <div class="lbl">2. DOG SIZE</div>
+        <div class="chips" id="sizeChips"></div>
+        <div class="lbl">SPA ADD-ONS <span style="font-weight:600;letter-spacing:0;text-transform:none">(optional)</span></div>
+        <div class="chips" id="addChips"></div>
+        <div class="lbl">3. SATURDAY</div>
+        <div class="days" id="days"></div>
+        <div class="lbl">4. TIME</div>
+        <div class="chips" id="times"></div>
+        <div class="lbl">5. YOUR DETAILS</div>
+        <div class="fields">
+          <input id="fName" placeholder="Your name" autocomplete="name">
+          <input id="fDog" placeholder="Dog's name &amp; breed">
+          <input id="fPhone" class="full" placeholder="Mobile number" inputmode="tel" autocomplete="tel">
+          <input id="fEmail" class="full" type="email" placeholder="Email (optional, for your confirmation)" autocomplete="email">
+          <input id="fWeb" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+        </div>
+        <button class="go" id="goBtn" disabled>Choose a time</button>
+        <div class="note" id="bookNote">Your booking is confirmed straight away.</div>
+      </div>
+      <div class="done" id="done" hidden>
+        <div class="tick">🐾</div>
+        <h3 style="font-size:22px;font-weight:800;margin-bottom:6px">You're booked!</h3>
+        <p id="doneTxt" style="color:var(--muted);margin:0 0 18px"></p>
+        <button class="btn" onclick="resetBook()">Book another dog</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow">Services</div>
+    <h2 class="big">What we offer</h2>
+    <div class="svc" id="svcCards"></div>
+    <h3 style="font-size:24px;font-weight:800;margin:44px 0 14px">Spa add-ons</h3>
+    <p style="color:var(--muted);margin:-6px 0 0">Treat your pup to something extra. Tap to add any of these to your booking.</p>
+    <div id="addCards"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Every breed welcome</h2>
+    <p>Small, fluffy, scruffy or senior.</p>
+    <div class="chips">
+      <span class="chip">Cockapoo</span><span class="chip">Shih Tzu</span><span class="chip">Bichon Frise</span><span class="chip">Cavachon</span><span class="chip">Maltese</span><span class="chip">Dachshund</span><span class="chip">Yorkshire Terrier</span><span class="chip">Schnauzer</span><span class="chip">Spaniel</span><span class="chip">Golden Retriever</span><span class="chip">Poodle</span><span class="chip">Chihuahua</span><span class="chip">Setter</span><span class="chip">Pug</span>
+    </div>
+    <a class="dark" href="#book">Book a Saturday →</a>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow">Gallery</div>
+    <h2 class="big">Our work</h2>
+    <div class="gal">
+      <img src="/img/46387132c2.jpg" alt="Dachshund after groom"><img src="/img/e5408877bf.jpg" alt="Two chihuahuas"><img src="/img/6c0d609fe0.jpg" alt="Shih tzu with bow tie"><img src="/img/e34b7c527a.jpg" alt="Black retriever"><img src="/img/4c82f4c157.jpg" alt="Golden retriever"><img src="/img/1228688a72.jpg" alt="Shih tzu with bandana"><img src="/img/8cc13537b8.jpg" alt="Pug with tie"><img src="/img/8922ae14ae.jpg" alt="Schnauzer"><img src="/img/49289717b2.jpg" alt="Chihuahua in towel"><img src="/img/eebc887a16.jpg" alt="Shih tzu"><img src="/img/6ef5ca7fe9.jpg" alt="Yorkie"><img src="/img/10295b8975.jpg" alt="Bichon"><img src="/img/a9d769342b.jpg" alt="Spitz">
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="background:#fff">
+  <div class="wrap">
+    <div class="revtop">
+      <div><div class="eyebrow">Reviews</div><h2 class="big" style="margin:0">What our customers say</h2></div>
+      <div class="score"><b>5.0</b><div><div class="stars">★★★★★</div><small style="color:var(--muted);font-weight:700">17 Google reviews</small></div></div>
+    </div>
+    <div class="revs">
+      <div class="rev"><div class="stars">★★★★★</div><p>Absolutely fantastic job. Edie was more than happy to accommodate us with an earlier appointment and the results I must say speak for themselves. Milo is absolutely gorgeous, pampered and ready for his holiday ❤️</p><div class="who"><span class="av">P</span><div>Pixie Dust<small>Google review</small></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>Edie is the best! She does all three of our dogs and they always come back gorgeous.</p><div class="who"><span class="av">M</span><div>Michael Stepp<small>Google review</small></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>Very clean studio! I've brought 2 dogs to be groomed now and the results have exceeded all expectations! I won't be looking anywhere else, very competitive prices!</p><div class="who"><span class="av">L</span><div>Luke Morahan<small>Google review</small></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>Both of our dogs are delighted with their groom and the general experience was great, particularly considering they are a bit elderly and need some extra care!</p><div class="who"><span class="av">K</span><div>Karl Melinn<small>Google review</small></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>My dog, Milo has never been so soft and fluffy, and he was so happy when he was done. Price is extremely reasonable. Highly recommend!!!</p><div class="who"><span class="av">E</span><div>Eoin Hartigan<small>Google review</small></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>We are so happy with Edie at Fetching grooming. It really was the best experience we could have asked for with the first groomers visit. Very trendy place too. We will be back!</p><div class="who"><span class="av">O</span><div>Orlaith Brennan<small>Google review</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Your visit</div>
+    <h2 class="big">How it works</h2>
+    <div class="steps">
+      <div class="step"><i>1</i><h3>Book online</h3><p>Choose a service and a Saturday slot. It's confirmed straight away.</p></div>
+      <div class="step"><i>2</i><h3>Quick chat</h3><p>At drop-off we talk about the style you want and anything we should know.</p></div>
+      <div class="step"><i>3</i><h3>Pamper time</h3><p>Your dog gets groomed and pampered.</p></div>
+      <div class="step"><i>4</i><h3>Home happy</h3><p>Pick up your dog looking so fetch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background:#fff">
+  <div class="wrap about">
+    <img src="/img/2c955091a1.jpg" alt="Edie with a dachshund in the studio">
+    <div>
+      <div class="eyebrow">About</div>
+      <h2 class="big" style="margin-bottom:18px">Hi, I'm Edie</h2>
+      <p>I've been grooming for over 6 years and opened Fetching in 2023. I've worked in a few different corners of the pet industry and have lots of experience with animal handling and behaviour, but grooming has always been my passion. I love competing and I'm always learning something new.</p>
+      <p>My goal is simple: every dog leaves my salon waggy tailed and adorable. My motto is <b>humanity over vanity</b>, so I'll always put your pet's welfare before a hairdo.</p>
+      <ul class="ticks"><li>Qualified: QQI Level 6 · IPDGA · CFAR</li><li>6+ years grooming experience</li><li>5.0 ★ from 17 Google reviews</li><li>All dogs welcome</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <div class="eyebrow">FAQ</div>
+    <h2 class="big">Common questions</h2>
+    <details><summary>Which days are you open?</summary><p>Saturdays only, by appointment. Book through the form above and your slot is confirmed straight away.</p></details>
+    <details><summary>How long does a groom take?</summary><p>A full groom takes about 2 hours and deshedding up to 2 hours. A tidy up and the spa packages take about 1 hour, and a pawdicure around 10 minutes.</p></details>
+    <details><summary>Are there any extra charges?</summary><p>Pricing depends on your dog's size and coat condition. Dematting or deflea is an extra €10, and some temperament or behaviour challenges may add to the price. Edie will always let you know first.</p></details>
+    <details><summary>Do you groom puppies?</summary><p>Yes! Puppy's First Groom (€50) is a gentle intro to the salon, once your puppy's vaccinations are complete.</p></details>
+  </div>
+</section>
+
+<section id="contact" style="background:#fff">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2 class="big">Where to find us</h2>
+    <div class="contact">
+      <dl class="cbox" style="margin:0">
+        <dt>Address</dt><dd><a href="https://www.google.com/maps/place/Fetching+Dog+Grooming/@52.3359188,-6.4619596,17z" target="_blank" rel="noopener">8 St Peter's Square, Townparks, Wexford, Y35 C2X5 ↗</a></dd>
+        <dt>Phone</dt><dd><a href="tel:+353838726366">+353 83 872 6366</a></dd>
+        <dt>Instagram</dt><dd><a href="https://www.instagram.com/fetchingdoggrooming/" target="_blank" rel="noopener">@fetchingdoggrooming</a></dd>
+        <dd style="margin-top:20px"><a class="dark" href="#book">Book a groom</a></dd>
+      </dl>
+      <div class="cbox">
+        <dt style="margin-bottom:8px">Opening hours</dt>
+        <table class="hours">
+          <tr class="closed"><td>Monday – Friday</td><td>Closed</td></tr>
+          <tr><td>Saturday</td><td>By appointment</td></tr>
+          <tr class="closed"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+        <p style="color:var(--muted);font-size:14px;margin:14px 0 0">Currently booking from January.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="/img/b32802e354.png" alt="Fetching Dog Grooming logo">
+    <div>8 St Peter's Square, Wexford · +353 83 872 6366</div>
+    <small>© Fetching Dog Grooming · <a href="/admin" style="color:#9c8492">Owner login</a></small>
+  </div>
+</footer>
+
+<script>
+__SCRIPT__
+</script>
