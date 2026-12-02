@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { BookingError, mailBooked, saveBooking, smsNewBooking } from "@/lib/booking";
 import { getSetting, q, SIZES, type Addon, type Prices } from "@/lib/db";
 import { fmtWhen, isDay, toMin } from "@/lib/time";
+import { notify } from "@/lib/push";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +35,7 @@ export async function POST(req: Request) {
     const row = await saveBooking({ serviceId: svc.id, staffId: b.staffId && b.staffId !== "any" ? Number(b.staffId) : null, day: b.day, min, name, phone, email, pet: str(b.pet), notes, lang: "en" }, { source: "web" });
     await mailBooked(row);
     await smsNewBooking(row);
+    await notify(`${row.service_name} · ${fmtWhen(new Date(row.start_at))} · ${row.customer_name}`);
     return NextResponse.json({ ok: true, when: fmtWhen(new Date(row.start_at)), staff: row.staff_name, service: row.service_name, emailed: Boolean(email) });
   } catch (e) {
     if (e instanceof BookingError) return NextResponse.json({ error: e.message }, { status: 409 });
