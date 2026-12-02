@@ -16,7 +16,7 @@ export function Submit({ children = "Save", className = btn, confirm }: { childr
         if (confirm && !window.confirm(confirm)) e.preventDefault();
       }}
     >
-      {pending ? "Saugoma…" : children}
+      {pending ? "Saving…" : children}
     </button>
   );
 }
