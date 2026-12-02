@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { logout } from "../actions";
 import Tabs from "./tabs";
+import PushToggle from "@/components/admin/PushToggle";
 
 export default async function AdminApp({ children }: { children: React.ReactNode }) {
   const me = await requireStaff();
@@ -25,6 +26,7 @@ export default async function AdminApp({ children }: { children: React.ReactNode
         </div>
         <Tabs tabs={tabs} />
       </header>
+      <div className="px-4"><PushToggle /></div>
       <main className="mx-auto max-w-6xl px-4 py-6 pb-24">{children}</main>
     </>
   );
