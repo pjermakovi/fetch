@@ -80,7 +80,7 @@ export default function BookingForm({ services, staff, me, existing, onDone }: {
 
       <div className="grid gap-2">
         <div className="flex items-center justify-between">
-          <p className="text-[13px] font-medium text-ink/70">Laikas</p>
+          <p className="text-[13px] font-medium text-ink/70">Time</p>
           <label className="flex items-center gap-2 text-[13px]">
             <input type="checkbox" checked={manual} onChange={(e) => setManual(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
             Enter time by hand
@@ -90,7 +90,7 @@ export default function BookingForm({ services, staff, me, existing, onDone }: {
           <div className="grid grid-cols-2 gap-3">
             <input type="date" value={mDay} onChange={(e) => setMDay(e.target.value)} required className={input} />
             <input type="time" step={300} value={mTime} onChange={(e) => setMTime(e.target.value)} required className={input} />
-            <p className="col-span-2 text-xs text-ink/50">Galima ir ne darbo laiku.</p>
+            <p className="col-span-2 text-xs text-ink/50">You can also book outside working hours.</p>
           </div>
         ) : (
           <>
